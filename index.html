@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandeep V - Data Grid Interface</title>
+    <!-- Use a professional font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #0a0314;
+            --secondary-bg: #1e0930;
+            --accent-color: #00d9ff;
+            --secondary-accent: #ff00e5;
+            --text-color: #d8c6fa;
+            --border-color: #3f1a60;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Animated grid background */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+            background-image: linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+                              linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: move-grid 20s linear infinite;
+        }
+
+        @keyframes move-grid {
+            from { background-position: 0 0; }
+            to { background-position: 50px 50px; }
+        }
+
+        /* Hero Glitch Effect */
+        .glitch-text {
+            position: relative;
+            font-family: 'Michroma', sans-serif;
+            text-shadow: 0 0 5px var(--accent-color), 0 0 10px var(--accent-color);
+        }
+
+        /* Section Glowing Border */
+        .glowing-section {
+            border: 1px solid var(--border-color);
+            position: relative;
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .glowing-section:hover {
+            box-shadow: 0 0 25px var(--accent-color), 0 0 40px var(--accent-color);
+        }
+
+        /* Project Card hover glow */
+        .project-card:hover .project-glow {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        .project-glow {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: calc(100% + 4px);
+            height: calc(100% + 4px);
+            background: linear-gradient(45deg, var(--secondary-accent), var(--accent-color), var(--secondary-accent));
+            background-size: 200% 200%;
+            border-radius: 1rem;
+            filter: blur(8px);
+            z-index: -1;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            opacity: 0;
+            animation: glowing 5s infinite linear;
+        }
+
+        @keyframes glowing {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* General Fade-in on scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            transition-delay: 0.2s;
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Update headings font */
+        h2 {
+            font-family: 'Michroma', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Background Grid -->
+    <div class="grid-background"></div>
+
+    <!-- Header & Hero Section -->
+    <header class="min-h-screen flex items-center justify-center text-center p-4">
+        <div class="space-y-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold glitch-text text-white">
+                Sandeep V.
+            </h1>
+            <p class="text-lg md:text-2xl text-accent-color font-light">
+                Cybersecurity Enthusiast , Cloud and DevOps Explorer.
+            </p>
+            <nav class="flex flex-wrap justify-center space-x-4 md:space-x-8 mt-6">
+                <a href="#about" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">About</a>
+                <a href="#experience" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Experience</a>
+                <a href="#projects" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Projects</a>
+                <a href="#skills" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Skills</a>
+                <a href="#achievements" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Achievements</a>
+                <a href="#certifications" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Certifications</a>
+                <a href="#contact" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-16">
+
+        <!-- About Me Section -->
+        <section id="about" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-accent-color mb-6">About Me</h2>
+                <p class="text-lg leading-relaxed text-text-color">
+                    I am a final-year Computer Science Engineering student with practical experience in Cybersecurity, IoT-based automation systems, and a strong interest in DevOps practices. I am skilled in penetration testing, secure coding, and scripting, and am familiar with mobile app development using Flutter. My passion lies in competitive programming and algorithmic problem-solving, and I am actively seeking opportunities in cybersecurity, DevOps, or embedded systems engineering.
+                </p>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Work Experience Section -->
+        <section id="experience" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-accent-color mb-8">Work Experience</h2>
+                <div class="space-y-8">
+                    <!-- Bitwise Learn -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md transition-transform duration-300 hover:transform hover:-translate-y-1">
+                        <h3 class="text-xl font-bold text-white mb-2">Product Marketing Intern</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Bitwise Learn | May 2025 - Present</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300 text-sm">
+                            <li>Developed structured technical content, tutorials, and coding exercises in **Python** and **Java** to support learning modules.</li>
+                            <li>Collaborated with product and design teams to create curriculum-aligned programming resources, enhancing the platform's educational value.</li>
+                        </ul>
+                    </div>
+                    <!-- Shadow Fox -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md transition-transform duration-300 hover:transform hover:-translate-y-1">
+                        <h3 class="text-xl font-bold text-white mb-2">Cyber Security Intern</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Shadow Fox | Oct 2024 - Nov 2024</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300 text-sm">
+                            <li>Gained hands-on experience in **penetration testing** and vulnerability assessment using tools like **Nmap**, **Metasploit**, and **Burp Suite** on Kali Linux.</li>
+                            <li>Delivered detailed reports with mitigation strategies, enhancing understanding of ethical hacking and secure coding practices.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Projects Section -->
+        <section id="projects" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-3xl font-bold text-accent-color mb-8">Projects</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card 1: ISecure -->
+                    <div class="project-card bg-gray-800 p-6 rounded-lg shadow-md relative overflow-hidden">
+                        <span class="project-glow"></span>
+                        <h3 class="text-xl font-bold text-white mb-2">ISecure</h3>
+                        <p class="text-gray-400 mb-4 text-sm">A cross-platform mobile app for secure image encryption/decryption using AES encryption. Built with **Flutter** and **Python**.</p>
+                        <a href="" target="_blank" class="inline-block text-accent-color hover:underline transition-colors duration-300">
+                            <i class="fab fa-github mr-2"></i>View on GitHub
+                        </a>
+                    </div>
+                    <!-- Project Card 2: VProfile -->
+                    <div class="project-card bg-gray-800 p-6 rounded-lg shadow-md relative overflow-hidden">
+                        <span class="project-glow"></span>
+                        <h3 class="text-xl font-bold text-white mb-2">VProfile CI/CD Pipeline</h3>
+                        <p class="text-gray-400 mb-4 text-sm">An automated **CI/CD pipeline** for a Java-based multi-tier web application using **Jenkins**, **Maven**, and **Git**.</p>
+                        <a href="https://github.com/SANDEEP-9657/VProfile" target="_blank" class="inline-block text-accent-color hover:underline transition-colors duration-300">
+                            <i class="fab fa-github mr-2"></i>View on GitHub
+                        </a>
+                    </div>
+                    <!-- Project Card 3: Smart Forest Fire Detection -->
+                    <div class="project-card bg-gray-800 p-6 rounded-lg shadow-md relative overflow-hidden">
+                        <span class="project-glow"></span>
+                        <h3 class="text-xl font-bold text-white mb-2">Smart Forest Fire Detection</h3>
+                        <p class="text-gray-400 mb-4 text-sm">An automated rotating device for 360° environmental monitoring using **IoT**, **Edge AI**, and **Cloud** technologies.</p>
+                        <a href="" target="_blank" class="inline-block text-accent-color hover:underline transition-colors duration-300">
+                            <i class="fab fa-github mr-2"></i>View on GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Skills Section -->
+        <section id="skills" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-accent-color mb-8">Skills</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 text-center">
+                    <!-- Languages -->
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fas fa-code text-3xl text-gray-400 mb-2"></i>
+                        <p class="text-sm">C/C++</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fab fa-python text-3xl text-yellow-400 mb-2"></i>
+                        <p class="text-sm">Python</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fas fa-database text-3xl text-blue-300 mb-2"></i>
+                        <p class="text-sm">SQL</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fab fa-dart text-3xl text-blue-400 mb-2"></i>
+                        <p class="text-sm">Dart</p>
+                    </div>
+                    <!-- DevOps & Cloud -->
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fab fa-aws text-3xl text-orange-400 mb-2"></i>
+                        <p class="text-sm">AWS</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fab fa-jenkins text-3xl text-red-500 mb-2"></i>
+                        <p class="text-sm">Jenkins</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fab fa-github text-3xl text-gray-200 mb-2"></i>
+                        <p class="text-sm">Git/GitHub</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fab fa-docker text-3xl text-blue-500 mb-2"></i>
+                        <p class="text-sm">Docker</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fas fa-box-open text-3xl text-gray-300 mb-2"></i>
+                        <p class="text-sm">Vagrant</p>
+                    </div>
+                    <!-- Cybersecurity -->
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fas fa-shield-alt text-3xl text-green-500 mb-2"></i>
+                        <p class="text-sm">Cybersecurity</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fab fa-linux text-3xl text-gray-300 mb-2"></i>
+                        <p class="text-sm">Kali Linux</p>
+                    </div>
+                    <!-- Other -->
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fas fa-mobile-alt text-3xl text-purple-400 mb-2"></i>
+                        <p class="text-sm">Flutter</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
+                        <i class="fas fa-cogs text-3xl text-gray-500 mb-2"></i>
+                        <p class="text-sm">IoT & Embedded</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-accent-color mb-6">Achievements</h2>
+                <ul class="list-disc list-inside space-y-2 text-text-color">
+                    <li>Earned a **5-star Gold Badge in C++** on HackerRank.</li>
+                    <li>Solved more than **1100 problems** on various competitive programming platforms like LeetCode, CodeChef, HackerRank, and GeeksforGeeks.</li>
+                    <li>Published a comprehensive review paper titled "A Comprehensive Review of Cloud-Based IoT Platforms: Analyzing Scalability, Interoperability, and Data Analytics Capabilities".</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-accent-color mb-6">Certifications</h2>
+                <ul class="list-disc list-inside space-y-2 text-text-color">
+                    <li>Google Cybersecurity Professional Certificate (2024)</li>
+                    <li>Cisco Cybersecurity Essentials (2025)</li>
+                    <li>AWS Cloud Practitioner Essentials (2025)</li>
+                    <li>Infosys Linux for Beginners (2025)</li>
+                    <li>NPTEL Problem Solving through Programming in C (2024)</li>
+                    <li>Codechef Analysis and Design of Algorithms (2024)</li>
+                    <li>Codechef Data Structures and Applications (2023)</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="section-divider"></div>
+
+        <!-- Contact Section -->
+        <section id="contact" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-accent-color mb-6">Contact</h2>
+                <p class="text-lg leading-relaxed text-text-color mb-8">
+                    Feel free to reach out to me for collaborations, questions, or just to say hello. You can find me on these platforms:
+                </p>
+                <div class="flex flex-wrap justify-center space-x-6 text-2xl">
+                    <a href="mailto:sandeepvurimundara@gmail.com" class="text-text-color hover:text-accent-color transition-colors duration-300">
+                        <i class="fas fa-envelope-square"></i>
+                    </a>
+                    <a href="https://github.com/SANDEEP-9657" target="_blank" class="hover:text-accent-color transition-colors duration-300">
+                        <i class="fab fa-github-square"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/sandeepvat" target="_blank" class="hover:text-accent-color transition-colors duration-300">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://www.hackerrank.com/profile/4AL22IC036" target="_blank" class="text-accent-color hover:underline transition-colors duration-300 text-base">HackerRank</a>
+                    <a href="https://leetcode.com/u/SANDEEPV9657/" target="_blank" class="text-accent-color hover:underline transition-colors duration-300 text-base">LeetCode</a>
+                    <a href="https://www.codechef.com/users/san9657" target="_blank" class="text-accent-color hover:underline transition-colors duration-300 text-base">CodeChef</a>
+                    <a href="https://www.geeksforgeeks.org/user/sandeepmg38/" target="_blank" class="text-accent-color hover:underline transition-colors duration-300 text-base">GeeksforGeeks</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="text-center py-8 text-gray-500 text-sm">
+        <p>&copy; 2025 Sandeep V. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observerOptions = {
+                root: null,
+                threshold: 0.2,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const sectionObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
