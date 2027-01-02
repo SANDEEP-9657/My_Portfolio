@@ -3,375 +3,1039 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sandeep V - Data Grid Interface</title>
-    <!-- Use a professional font from Google Fonts -->
+    <title>Sandeep V | Cloud Operations Engineer</title>
+    
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'cyber-black': '#0a0a0f',
+                        'cyber-dark': '#12121a',
+                        'cyber-gray': '#1a1a2e',
+                        'cyber-blue': '#00d4ff',
+                        'cyber-purple': '#7b2cbf',
+                        'cyber-pink': '#e040fb',
+                        'cyber-green': '#00ff88',
+                        'cyber-orange': '#ff6b35',
+                    },
+                    fontFamily: {
+                        'mono': ['JetBrains Mono', 'monospace'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
     <style>
-        :root {
-            --primary-bg: #0a0314;
-            --secondary-bg: #1e0930;
-            --accent-color: #00d9ff;
-            --secondary-accent: #ff00e5;
-            --text-color: #d8c6fa;
-            --border-color: #3f1a60;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Rajdhani', sans-serif;
-            background-color: var(--primary-bg);
-            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
             overflow-x: hidden;
         }
 
-        /* Animated grid background */
-        .grid-background {
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #12121a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00d4ff, #7b2cbf);
+            border-radius: 4px;
+        }
+
+        /* Particles Container */
+        #particles-js {
             position: fixed;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
-            z-index: -10;
-            background-image: linear-gradient(to right, var(--border-color) 1px, transparent 1px),
-                              linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: move-grid 20s linear infinite;
-        }
-
-        @keyframes move-grid {
-            from { background-position: 0 0; }
-            to { background-position: 50px 50px; }
-        }
-
-        /* Hero Glitch Effect */
-        .glitch-text {
-            position: relative;
-            font-family: 'Michroma', sans-serif;
-            text-shadow: 0 0 5px var(--accent-color), 0 0 10px var(--accent-color);
-        }
-
-        /* Section Glowing Border */
-        .glowing-section {
-            border: 1px solid var(--border-color);
-            position: relative;
-            box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
-            transition: all 0.5s ease-in-out;
-        }
-
-        .glowing-section:hover {
-            box-shadow: 0 0 25px var(--accent-color), 0 0 40px var(--accent-color);
-        }
-
-        /* Project Card hover glow */
-        .project-card:hover .project-glow {
-            opacity: 1;
-            transform: scale(1.05);
-        }
-        
-        .project-glow {
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            width: calc(100% + 4px);
-            height: calc(100% + 4px);
-            background: linear-gradient(45deg, var(--secondary-accent), var(--accent-color), var(--secondary-accent));
-            background-size: 200% 200%;
-            border-radius: 1rem;
-            filter: blur(8px);
+            top: 0;
+            left: 0;
             z-index: -1;
-            transition: opacity 0.5s ease, transform 0.5s ease;
-            opacity: 0;
-            animation: glowing 5s infinite linear;
         }
 
-        @keyframes glowing {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        /* Glowing Text */
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5),
+                         0 0 20px rgba(0, 212, 255, 0.3),
+                         0 0 30px rgba(0, 212, 255, 0.2);
         }
 
-        /* General Fade-in on scroll */
-        .fade-in-section {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-            transition-delay: 0.2s;
+        .glow-text-green {
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5),
+                         0 0 20px rgba(0, 255, 136, 0.3);
         }
-        .is-visible {
+
+        /* Terminal Window */
+        .terminal {
+            background: linear-gradient(145deg, #1a1a2e 0%, #12121a 100%);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                        0 0 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .terminal-header {
+            background: linear-gradient(90deg, #1a1a2e, #252540);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .terminal-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        /* Typing Animation */
+        .typing-text {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #00d4ff;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #00d4ff; }
+        }
+
+        /* Floating Animation */
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Pulse Ring */
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #00d4ff;
+            border-radius: 50%;
+            animation: pulse-ring 2s ease-out infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Card Hover Effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px -15px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Gradient Border */
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(145deg, #1a1a2e, #12121a);
+            border-radius: 16px;
+        }
+
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #00d4ff, #7b2cbf, #e040fb, #00ff88);
+            border-radius: 18px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gradient-border:hover::before {
+            opacity: 1;
+        }
+
+        /* Stats Counter */
+        .stat-number {
+            background: linear-gradient(135deg, #00d4ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Timeline */
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #00d4ff, #7b2cbf, #00ff88);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 12px;
+            width: 18px;
+            height: 18px;
+            background: #00d4ff;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #00d4ff;
+        }
+
+        /* Skill Bar */
+        .skill-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            border-radius: 3px;
+            transition: width 1s ease-out;
+        }
+
+        /* Section Fade In */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-up.visible {
             opacity: 1;
             transform: translateY(0);
         }
-        
-        /* Update headings font */
-        h2 {
-            font-family: 'Michroma', sans-serif;
+
+        /* Navbar */
+        .nav-link {
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Status Indicator */
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #00ff88;
+            border-radius: 50%;
+            animation: status-pulse 2s infinite;
+        }
+
+        @keyframes status-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+        }
+
+        /* Marquee */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hexagon Grid */
+        .hex-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2300d4ff' fill-opacity='0.03'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
         }
     </style>
 </head>
-<body class="bg-gray-900 text-gray-200">
+<body class="hex-pattern">
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
 
-    <!-- Background Grid -->
-    <div class="grid-background"></div>
-
-    <!-- Header & Hero Section -->
-    <header class="min-h-screen flex items-center justify-center text-center p-4">
-        <div class="space-y-4 max-w-4xl mx-auto">
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold glitch-text text-white">
-                Sandeep V.
-            </h1>
-            <p class="text-lg md:text-2xl text-accent-color font-light">
-                Cybersecurity Enthusiast , Cloud and DevOps Explorer.
-            </p>
-            <nav class="flex flex-wrap justify-center space-x-4 md:space-x-8 mt-6">
-                <a href="#about" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">About</a>
-                <a href="#experience" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Experience</a>
-                <a href="#projects" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Projects</a>
-                <a href="#skills" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Skills</a>
-                <a href="#achievements" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Achievements</a>
-                <a href="#certifications" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Certifications</a>
-                <a href="#contact" class="px-4 py-2 hover:text-secondary-accent transition-colors duration-300">Contact</a>
-            </nav>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="font-mono text-xl font-bold">
+                    <span class="text-cyber-blue">&lt;</span>
+                    <span class="text-white">SV</span>
+                    <span class="text-cyber-blue">/&gt;</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-sm text-gray-300 hover:text-white transition-colors">About</a>
+                    <a href="#experience" class="nav-link text-sm text-gray-300 hover:text-white transition-colors">Experience</a>
+                    <a href="#skills" class="nav-link text-sm text-gray-300 hover:text-white transition-colors">Skills</a>
+                    <a href="#projects" class="nav-link text-sm text-gray-300 hover:text-white transition-colors">Projects</a>
+                    <a href="#contact" class="nav-link text-sm text-gray-300 hover:text-white transition-colors">Contact</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="status-dot"></span>
+                    <span class="text-xs text-cyber-green font-mono">Available for opportunities</span>
+                </div>
+            </div>
         </div>
-    </header>
+    </nav>
 
-    <!-- Main Content -->
-    <main class="container mx-auto px-4 py-16">
-
-        <!-- About Me Section -->
-        <section id="about" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-3xl font-bold text-accent-color mb-6">About Me</h2>
-                <p class="text-lg leading-relaxed text-text-color">
-                    I am a final-year Computer Science Engineering student with practical experience in Cybersecurity, IoT-based automation systems, and a strong interest in DevOps practices. I am skilled in penetration testing, secure coding, and scripting, and am familiar with mobile app development using Flutter. My passion lies in competitive programming and algorithmic problem-solving, and I am actively seeking opportunities in cybersecurity, DevOps, or embedded systems engineering.
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="space-y-8">
+                <div class="space-y-4">
+                    <p class="font-mono text-cyber-green text-sm tracking-wider">
+                        <span class="text-gray-500">001 //</span> WELCOME TO MY PORTFOLIO
+                    </p>
+                    <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+                        <span class="text-white">Hi, I'm</span><br>
+                        <span class="glow-text text-cyber-blue">Sandeep V.</span>
+                    </h1>
+                    <div class="font-mono text-xl md:text-2xl text-gray-400">
+                        <span class="text-cyber-purple">></span> Cloud Operations Engineer
+                    </div>
+                </div>
+                
+                <p class="text-gray-400 text-lg leading-relaxed max-w-xl">
+                    Providing <span class="text-cyber-blue">24x7x365</span> incident response for enterprise security products at <span class="text-white font-semibold">Barracuda Networks</span>. Monitoring multi-cloud infrastructure across <span class="text-cyber-green">AWS</span>, <span class="text-cyber-blue">Azure</span>, and legacy data centers.
                 </p>
-            </div>
-        </section>
 
-        <div class="section-divider"></div>
-
-        <!-- Work Experience Section -->
-        <section id="experience" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-3xl font-bold text-accent-color mb-8">Work Experience</h2>
-                <div class="space-y-8">
-                    <!-- Bitwise Learn -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-md transition-transform duration-300 hover:transform hover:-translate-y-1">
-                        <h3 class="text-xl font-bold text-white mb-2">Product Marketing Intern</h3>
-                        <p class="text-gray-400 mb-4 text-sm">Bitwise Learn | May 2025 - Present</p>
-                        <ul class="list-disc list-inside space-y-2 text-gray-300 text-sm">
-                            <li>Developed structured technical content, tutorials, and coding exercises in **Python** and **Java** to support learning modules.</li>
-                            <li>Collaborated with product and design teams to create curriculum-aligned programming resources, enhancing the platform's educational value.</li>
-                        </ul>
-                    </div>
-                    <!-- Shadow Fox -->
-                    <div class="bg-gray-800 p-6 rounded-lg shadow-md transition-transform duration-300 hover:transform hover:-translate-y-1">
-                        <h3 class="text-xl font-bold text-white mb-2">Cyber Security Intern</h3>
-                        <p class="text-gray-400 mb-4 text-sm">Shadow Fox | Oct 2024 - Nov 2024</p>
-                        <ul class="list-disc list-inside space-y-2 text-gray-300 text-sm">
-                            <li>Gained hands-on experience in **penetration testing** and vulnerability assessment using tools like **Nmap**, **Metasploit**, and **Burp Suite** on Kali Linux.</li>
-                            <li>Delivered detailed reports with mitigation strategies, enhancing understanding of ethical hacking and secure coding practices.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- Projects Section -->
-        <section id="projects" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
-            <div class="max-w-5xl mx-auto">
-                <h2 class="text-3xl font-bold text-accent-color mb-8">Projects</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Project Card 1: ISecure -->
-                    <div class="project-card bg-gray-800 p-6 rounded-lg shadow-md relative overflow-hidden">
-                        <span class="project-glow"></span>
-                        <h3 class="text-xl font-bold text-white mb-2">ISecure</h3>
-                        <p class="text-gray-400 mb-4 text-sm">A cross-platform mobile app for secure image encryption/decryption using AES encryption. Built with **Flutter** and **Python**.</p>
-                        <a href="" target="_blank" class="inline-block text-accent-color hover:underline transition-colors duration-300">
-                            <i class="fab fa-github mr-2"></i>View on GitHub
-                        </a>
-                    </div>
-                    <!-- Project Card 2: VProfile -->
-                    <div class="project-card bg-gray-800 p-6 rounded-lg shadow-md relative overflow-hidden">
-                        <span class="project-glow"></span>
-                        <h3 class="text-xl font-bold text-white mb-2">VProfile CI/CD Pipeline</h3>
-                        <p class="text-gray-400 mb-4 text-sm">An automated **CI/CD pipeline** for a Java-based multi-tier web application using **Jenkins**, **Maven**, and **Git**.</p>
-                        <a href="https://github.com/SANDEEP-9657/VProfile" target="_blank" class="inline-block text-accent-color hover:underline transition-colors duration-300">
-                            <i class="fab fa-github mr-2"></i>View on GitHub
-                        </a>
-                    </div>
-                    <!-- Project Card 3: Smart Forest Fire Detection -->
-                    <div class="project-card bg-gray-800 p-6 rounded-lg shadow-md relative overflow-hidden">
-                        <span class="project-glow"></span>
-                        <h3 class="text-xl font-bold text-white mb-2">Smart Forest Fire Detection</h3>
-                        <p class="text-gray-400 mb-4 text-sm">An automated rotating device for 360° environmental monitoring using **IoT**, **Edge AI**, and **Cloud** technologies.</p>
-                        <a href="" target="_blank" class="inline-block text-accent-color hover:underline transition-colors duration-300">
-                            <i class="fab fa-github mr-2"></i>View on GitHub
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- Skills Section -->
-        <section id="skills" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-3xl font-bold text-accent-color mb-8">Skills</h2>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6 text-center">
-                    <!-- Languages -->
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fas fa-code text-3xl text-gray-400 mb-2"></i>
-                        <p class="text-sm">C/C++</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fab fa-python text-3xl text-yellow-400 mb-2"></i>
-                        <p class="text-sm">Python</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fas fa-database text-3xl text-blue-300 mb-2"></i>
-                        <p class="text-sm">SQL</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fab fa-dart text-3xl text-blue-400 mb-2"></i>
-                        <p class="text-sm">Dart</p>
-                    </div>
-                    <!-- DevOps & Cloud -->
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fab fa-aws text-3xl text-orange-400 mb-2"></i>
-                        <p class="text-sm">AWS</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fab fa-jenkins text-3xl text-red-500 mb-2"></i>
-                        <p class="text-sm">Jenkins</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fab fa-github text-3xl text-gray-200 mb-2"></i>
-                        <p class="text-sm">Git/GitHub</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fab fa-docker text-3xl text-blue-500 mb-2"></i>
-                        <p class="text-sm">Docker</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fas fa-box-open text-3xl text-gray-300 mb-2"></i>
-                        <p class="text-sm">Vagrant</p>
-                    </div>
-                    <!-- Cybersecurity -->
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fas fa-shield-alt text-3xl text-green-500 mb-2"></i>
-                        <p class="text-sm">Cybersecurity</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fab fa-linux text-3xl text-gray-300 mb-2"></i>
-                        <p class="text-sm">Kali Linux</p>
-                    </div>
-                    <!-- Other -->
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fas fa-mobile-alt text-3xl text-purple-400 mb-2"></i>
-                        <p class="text-sm">Flutter</p>
-                    </div>
-                    <div class="bg-gray-800 p-4 rounded-md shadow-sm">
-                        <i class="fas fa-cogs text-3xl text-gray-500 mb-2"></i>
-                        <p class="text-sm">IoT & Embedded</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- Achievements Section -->
-        <section id="achievements" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-3xl font-bold text-accent-color mb-6">Achievements</h2>
-                <ul class="list-disc list-inside space-y-2 text-text-color">
-                    <li>Earned a **5-star Gold Badge in C++** on HackerRank.</li>
-                    <li>Solved more than **1100 problems** on various competitive programming platforms like LeetCode, CodeChef, HackerRank, and GeeksforGeeks.</li>
-                    <li>Published a comprehensive review paper titled "A Comprehensive Review of Cloud-Based IoT Platforms: Analyzing Scalability, Interoperability, and Data Analytics Capabilities".</li>
-                </ul>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- Certifications Section -->
-        <section id="certifications" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-3xl font-bold text-accent-color mb-6">Certifications</h2>
-                <ul class="list-disc list-inside space-y-2 text-text-color">
-                    <li>Google Cybersecurity Professional Certificate (2024)</li>
-                    <li>Cisco Cybersecurity Essentials (2025)</li>
-                    <li>AWS Cloud Practitioner Essentials (2025)</li>
-                    <li>Infosys Linux for Beginners (2025)</li>
-                    <li>NPTEL Problem Solving through Programming in C (2024)</li>
-                    <li>Codechef Analysis and Design of Algorithms (2024)</li>
-                    <li>Codechef Data Structures and Applications (2023)</li>
-                </ul>
-            </div>
-        </section>
-
-        <div class="section-divider"></div>
-
-        <!-- Contact Section -->
-        <section id="contact" class="fade-in-section glowing-section p-8 rounded-lg bg-secondary-bg">
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="text-3xl font-bold text-accent-color mb-6">Contact</h2>
-                <p class="text-lg leading-relaxed text-text-color mb-8">
-                    Feel free to reach out to me for collaborations, questions, or just to say hello. You can find me on these platforms:
-                </p>
-                <div class="flex flex-wrap justify-center space-x-6 text-2xl">
-                    <a href="mailto:sandeepvurimundara@gmail.com" class="text-text-color hover:text-accent-color transition-colors duration-300">
-                        <i class="fas fa-envelope-square"></i>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="px-8 py-3 bg-gradient-to-r from-cyber-blue to-cyber-green text-cyber-black font-semibold rounded-lg hover:opacity-90 transition-all transform hover:scale-105">
+                        Get in Touch
                     </a>
-                    <a href="https://github.com/SANDEEP-9657" target="_blank" class="hover:text-accent-color transition-colors duration-300">
-                        <i class="fab fa-github-square"></i>
+                    <a href="#experience" class="px-8 py-3 border border-cyber-blue text-cyber-blue font-semibold rounded-lg hover:bg-cyber-blue hover:text-cyber-black transition-all">
+                        View Experience
                     </a>
-                    <a href="https://linkedin.com/in/sandeepvat" target="_blank" class="hover:text-accent-color transition-colors duration-300">
+                </div>
+
+                <!-- Social Links -->
+                <div class="flex gap-6 pt-4">
+                    <a href="https://github.com/SANDEEP-9657" target="_blank" class="text-gray-500 hover:text-white text-2xl transition-colors">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/sandeepvat" target="_blank" class="text-gray-500 hover:text-cyber-blue text-2xl transition-colors">
                         <i class="fab fa-linkedin"></i>
                     </a>
-                    <a href="https://www.hackerrank.com/profile/4AL22IC036" target="_blank" class="text-accent-color hover:underline transition-colors duration-300 text-base">HackerRank</a>
-                    <a href="https://leetcode.com/u/SANDEEPV9657/" target="_blank" class="text-accent-color hover:underline transition-colors duration-300 text-base">LeetCode</a>
-                    <a href="https://www.codechef.com/users/san9657" target="_blank" class="text-accent-color hover:underline transition-colors duration-300 text-base">CodeChef</a>
-                    <a href="https://www.geeksforgeeks.org/user/sandeepmg38/" target="_blank" class="text-accent-color hover:underline transition-colors duration-300 text-base">GeeksforGeeks</a>
+                    <a href="mailto:sandeepvuniversal9657@gmail.com" class="text-gray-500 hover:text-cyber-pink text-2xl transition-colors">
+                        <i class="fas fa-envelope"></i>
+                    </a>
                 </div>
             </div>
-        </section>
-    </main>
+
+            <!-- Right Content - Terminal -->
+            <div class="terminal float">
+                <div class="terminal-header">
+                    <div class="terminal-btn bg-red-500"></div>
+                    <div class="terminal-btn bg-yellow-500"></div>
+                    <div class="terminal-btn bg-green-500"></div>
+                    <span class="ml-4 text-gray-500 text-sm font-mono">sandeep@cloudops ~ </span>
+                </div>
+                <div class="p-6 font-mono text-sm space-y-3">
+                    <p><span class="text-cyber-green">$</span> <span class="text-gray-400">whoami</span></p>
+                    <p class="text-white">Cloud Operations Engineer @ Barracuda Networks</p>
+                    
+                    <p class="pt-2"><span class="text-cyber-green">$</span> <span class="text-gray-400">cat skills.txt</span></p>
+                    <p class="text-cyber-blue">AWS | Azure | Kubernetes | Linux | PagerDuty</p>
+                    <p class="text-cyber-blue">Grafana | Prometheus | Sensu | Elasticsearch</p>
+                    
+                    <p class="pt-2"><span class="text-cyber-green">$</span> <span class="text-gray-400">uptime</span></p>
+                    <p class="text-white">1 year, 5 months @ Barracuda</p>
+                    
+                    <p class="pt-2"><span class="text-cyber-green">$</span> <span class="text-gray-400">cat /etc/shift</span></p>
+                    <p class="text-cyber-orange">24x7x365 L1 Incident Response</p>
+                    
+                    <p class="pt-2"><span class="text-cyber-green">$</span> <span class="text-gray-400 typing-text">monitoring --products all</span></p>
+                    <p class="text-gray-500">WAFaaS | BBS | SAT | RMM | BCI | XDR</p>
+                    
+                    <p class="pt-2"><span class="text-cyber-green">$</span> <span class="text-white animate-pulse">_</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Marquee -->
+    <section class="py-8 border-y border-gray-800 overflow-hidden">
+        <div class="marquee">
+            <div class="marquee-content flex gap-16 items-center text-gray-500 font-mono text-sm">
+                <span><i class="fas fa-server text-cyber-blue mr-2"></i>6 Products Monitored</span>
+                <span><i class="fas fa-cloud text-cyber-green mr-2"></i>Multi-Cloud (AWS + Azure)</span>
+                <span><i class="fas fa-building text-cyber-purple mr-2"></i>3 Data Centers</span>
+                <span><i class="fas fa-bell text-cyber-orange mr-2"></i>24x7x365 On-Call</span>
+                <span><i class="fas fa-code text-cyber-pink mr-2"></i>1000+ Problems Solved</span>
+                <span><i class="fas fa-server text-cyber-blue mr-2"></i>6 Products Monitored</span>
+                <span><i class="fas fa-cloud text-cyber-green mr-2"></i>Multi-Cloud (AWS + Azure)</span>
+                <span><i class="fas fa-building text-cyber-purple mr-2"></i>3 Data Centers</span>
+                <span><i class="fas fa-bell text-cyber-orange mr-2"></i>24x7x365 On-Call</span>
+                <span><i class="fas fa-code text-cyber-pink mr-2"></i>1000+ Problems Solved</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-up grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="gradient-border p-6 card-hover">
+                        <div class="text-5xl font-bold stat-number mb-2">1.5+</div>
+                        <p class="text-gray-400 text-sm">Years at Barracuda</p>
+                    </div>
+                    <div class="gradient-border p-6 card-hover">
+                        <div class="text-5xl font-bold stat-number mb-2">6</div>
+                        <p class="text-gray-400 text-sm">Products Monitored</p>
+                    </div>
+                    <div class="gradient-border p-6 card-hover">
+                        <div class="text-5xl font-bold stat-number mb-2">3</div>
+                        <p class="text-gray-400 text-sm">Data Centers</p>
+                    </div>
+                    <div class="gradient-border p-6 card-hover">
+                        <div class="text-5xl font-bold stat-number mb-2">1K+</div>
+                        <p class="text-gray-400 text-sm">DSA Problems Solved</p>
+                    </div>
+                </div>
+
+                <!-- About Content -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-cyber-blue font-mono text-sm">002 //</span>
+                        <h2 class="text-3xl font-bold text-white">About Me</h2>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        I'm a <span class="text-white">Cloud Operations Engineer</span> at Barracuda Networks, where I provide 24x7x365 L1 incident response for enterprise security products serving customers globally.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        My day-to-day involves monitoring production infrastructure across <span class="text-cyber-green">AWS</span>, <span class="text-cyber-blue">Azure</span>, and legacy data centers using tools like <span class="text-cyber-purple">PagerDuty</span>, <span class="text-cyber-orange">Grafana</span>, and <span class="text-cyber-pink">Prometheus</span>.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        Before CloudOps, I worked as a Data Analyst Intern where I built automated dashboards and ETL pipelines. This diverse background gives me a unique perspective on both operational excellence and data-driven decision making.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-3 pt-4">
+                        <span class="px-4 py-2 rounded-full bg-cyber-blue/10 text-cyber-blue text-sm border border-cyber-blue/30">Incident Response</span>
+                        <span class="px-4 py-2 rounded-full bg-cyber-green/10 text-cyber-green text-sm border border-cyber-green/30">Multi-Cloud</span>
+                        <span class="px-4 py-2 rounded-full bg-cyber-purple/10 text-cyber-purple text-sm border border-cyber-purple/30">Kubernetes</span>
+                        <span class="px-4 py-2 rounded-full bg-cyber-orange/10 text-cyber-orange text-sm border border-cyber-orange/30">Monitoring</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 px-6 bg-cyber-dark/50">
+        <div class="max-w-4xl mx-auto">
+            <div class="fade-up text-center mb-16">
+                <span class="text-cyber-blue font-mono text-sm">003 //</span>
+                <h2 class="text-4xl font-bold text-white mt-2">Work Experience</h2>
+            </div>
+
+            <div class="fade-up relative pl-12">
+                <div class="timeline-line"></div>
+
+                <!-- Experience 1 -->
+                <div class="relative mb-12">
+                    <div class="timeline-dot top-2"></div>
+                    <div class="gradient-border p-8 ml-8 card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">Cloud Operations Engineer</h3>
+                            <span class="text-cyber-green font-mono text-sm">Aug 2026 - Present</span>
+                        </div>
+                        <p class="text-cyber-blue font-semibold mb-4">Barracuda Networks</p>
+                        <ul class="space-y-3 text-gray-400 text-sm">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-chevron-right text-cyber-green mt-1 text-xs"></i>
+                                <span>Provide 24x7x365 L1 incident response for 6 enterprise security products (WAFaaS, BBS, SAT, RMM, BCI, XDR)</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-chevron-right text-cyber-green mt-1 text-xs"></i>
+                                <span>Monitor production infrastructure across AWS, Azure, and 3 legacy data centers using PagerDuty, Sensu, Grafana, Prometheus</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-chevron-right text-cyber-green mt-1 text-xs"></i>
+                                <span>Execute runbooks for infrastructure recovery: IPMI server reboots, cluster management, WAF failovers</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-chevron-right text-cyber-green mt-1 text-xs"></i>
+                                <span>Serve as Incident Commander during P1/P2 escalations, coordinating with L2/L3 teams</span>
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-6">
+                            <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">AWS</span>
+                            <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">Azure</span>
+                            <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">Kubernetes</span>
+                            <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">PagerDuty</span>
+                            <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">Grafana</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="relative mb-12">
+                    <div class="timeline-dot top-2" style="background: #7b2cbf; box-shadow: 0 0 20px #7b2cbf;"></div>
+                    <div class="gradient-border p-8 ml-8 card-hover">
+                        <div class="flex flex-wrap items-center justify-between mb-4">
+                            <h3 class="text-xl font-bold text-white">Data Analyst Intern</h3>
+                            <span class="text-cyber-purple font-mono text-sm">Sep 2025 - Jul 2026</span>
+                        </div>
+                        <p class="text-cyber-blue font-semibold mb-4">Barracuda Networks</p>
+                        <ul class="space-y-3 text-gray-400 text-sm">
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-chevron-right text-cyber-purple mt-1 text-xs"></i>
+                                <span>Built 5 automated Power BI dashboards integrating 5+ data sources, reducing manual reporting by 40%</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-chevron-right text-cyber-purple mt-1 text-xs"></i>
+                                <span>Developed ETL pipelines using Microsoft Power Automate for real-time data ingestion</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fas fa-chevron-right text-cyber-purple mt-1 text-xs"></i>
+                                <span>Wrote optimized SQL queries analyzing 50K+ customer transactions</span>
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2 mt-6">
+                            <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">Power BI</span>
+                            <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">SQL</span>
+                            <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">Power Automate</span>
+                            <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">DAX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-up text-center mb-16">
+                <span class="text-cyber-blue font-mono text-sm">004 //</span>
+                <h2 class="text-4xl font-bold text-white mt-2">Technical Skills</h2>
+            </div>
+
+            <div class="fade-up grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cloud Platforms -->
+                <div class="gradient-border p-6 card-hover">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-blue/20 flex items-center justify-center">
+                            <i class="fab fa-aws text-cyber-blue text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Cloud Platforms</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">AWS</span>
+                                <span class="text-cyber-blue text-sm">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">Azure</span>
+                                <span class="text-cyber-blue text-sm">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Containers -->
+                <div class="gradient-border p-6 card-hover">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-green/20 flex items-center justify-center">
+                            <i class="fas fa-dharmachakra text-cyber-green text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Containers</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">Kubernetes</span>
+                                <span class="text-cyber-green text-sm">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">Docker</span>
+                                <span class="text-cyber-green text-sm">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitoring -->
+                <div class="gradient-border p-6 card-hover">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-orange/20 flex items-center justify-center">
+                            <i class="fas fa-chart-line text-cyber-orange text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Monitoring</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">PagerDuty</span>
+                                <span class="text-cyber-orange text-sm">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">Grafana</span>
+                                <span class="text-cyber-orange text-sm">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operating Systems -->
+                <div class="gradient-border p-6 card-hover">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-purple/20 flex items-center justify-center">
+                            <i class="fab fa-linux text-cyber-purple text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Operating Systems</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">Linux</span>
+                                <span class="text-cyber-purple text-sm">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">Shell/Bash</span>
+                                <span class="text-cyber-purple text-sm">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Infrastructure -->
+                <div class="gradient-border p-6 card-hover">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-pink/20 flex items-center justify-center">
+                            <i class="fas fa-server text-cyber-pink text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Infrastructure</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">Elasticsearch</span>
+                                <span class="text-cyber-pink text-sm">75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">Jenkins</span>
+                                <span class="text-cyber-pink text-sm">70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Programming -->
+                <div class="gradient-border p-6 card-hover">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-yellow-500/20 flex items-center justify-center">
+                            <i class="fab fa-python text-yellow-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Programming</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">Python</span>
+                                <span class="text-yellow-500 text-sm">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-400 text-sm">SQL</span>
+                                <span class="text-yellow-500 text-sm">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Icons -->
+            <div class="fade-up mt-16 text-center">
+                <p class="text-gray-500 text-sm mb-6">Tools I work with daily</p>
+                <div class="flex flex-wrap justify-center gap-6">
+                    <div class="w-16 h-16 rounded-xl bg-gray-800/50 flex items-center justify-center hover:bg-gray-700 transition-colors" title="AWS">
+                        <i class="fab fa-aws text-3xl text-orange-400"></i>
+                    </div>
+                    <div class="w-16 h-16 rounded-xl bg-gray-800/50 flex items-center justify-center hover:bg-gray-700 transition-colors" title="Azure">
+                        <i class="fab fa-microsoft text-3xl text-blue-400"></i>
+                    </div>
+                    <div class="w-16 h-16 rounded-xl bg-gray-800/50 flex items-center justify-center hover:bg-gray-700 transition-colors" title="Linux">
+                        <i class="fab fa-linux text-3xl text-white"></i>
+                    </div>
+                    <div class="w-16 h-16 rounded-xl bg-gray-800/50 flex items-center justify-center hover:bg-gray-700 transition-colors" title="Docker">
+                        <i class="fab fa-docker text-3xl text-blue-500"></i>
+                    </div>
+                    <div class="w-16 h-16 rounded-xl bg-gray-800/50 flex items-center justify-center hover:bg-gray-700 transition-colors" title="Python">
+                        <i class="fab fa-python text-3xl text-yellow-400"></i>
+                    </div>
+                    <div class="w-16 h-16 rounded-xl bg-gray-800/50 flex items-center justify-center hover:bg-gray-700 transition-colors" title="Git">
+                        <i class="fab fa-git-alt text-3xl text-orange-500"></i>
+                    </div>
+                    <div class="w-16 h-16 rounded-xl bg-gray-800/50 flex items-center justify-center hover:bg-gray-700 transition-colors" title="Slack">
+                        <i class="fab fa-slack text-3xl text-purple-400"></i>
+                    </div>
+                    <div class="w-16 h-16 rounded-xl bg-gray-800/50 flex items-center justify-center hover:bg-gray-700 transition-colors" title="Jira">
+                        <i class="fab fa-jira text-3xl text-blue-500"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 bg-cyber-dark/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="fade-up text-center mb-16">
+                <span class="text-cyber-blue font-mono text-sm">005 //</span>
+                <h2 class="text-4xl font-bold text-white mt-2">Projects</h2>
+            </div>
+
+            <div class="fade-up grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="gradient-border p-8 card-hover group">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-14 h-14 rounded-lg bg-cyber-green/20 flex items-center justify-center">
+                            <i class="fas fa-fire text-cyber-green text-2xl"></i>
+                        </div>
+                        <a href="https://github.com/SANDEEP-9657" target="_blank" class="text-gray-500 hover:text-cyber-blue transition-colors">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-cyber-green transition-colors">Smart Forest Fire Detection</h3>
+                    <p class="text-gray-400 text-sm mb-6">
+                        Autonomous 360° surveillance system with DHT11 sensors and camera module for real-time fire/smoke detection using edge computing and IoT.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">Raspberry Pi</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">Python</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">Linux</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">IoT</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="gradient-border p-8 card-hover group">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-14 h-14 rounded-lg bg-cyber-purple/20 flex items-center justify-center">
+                            <i class="fas fa-lock text-cyber-purple text-2xl"></i>
+                        </div>
+                        <a href="https://github.com/SANDEEP-9657" target="_blank" class="text-gray-500 hover:text-cyber-blue transition-colors">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3 group-hover:text-cyber-purple transition-colors">ISecure - Image Encryption</h3>
+                    <p class="text-gray-400 text-sm mb-6">
+                        Cross-platform mobile app with AES-256 encryption for secure image storage and transmission. Zero data transmission to external servers.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">Flutter</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">Python</span>
+                        <span class="px-3 py-1 rounded bg-gray-800 text-gray-400 text-xs">AES-256</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="fade-up text-center mb-16">
+                <span class="text-cyber-blue font-mono text-sm">006 //</span>
+                <h2 class="text-4xl font-bold text-white mt-2">Get In Touch</h2>
+                <p class="text-gray-400 mt-4 max-w-xl mx-auto">
+                    I'm always open to discussing new opportunities, interesting projects, or just having a chat about cloud ops and technology.
+                </p>
+            </div>
+
+            <div class="fade-up grid md:grid-cols-2 gap-8">
+                <!-- Contact Info -->
+                <div class="space-y-6">
+                    <a href="mailto:sandeepvuniversal9657@gmail.com" class="flex items-center gap-4 p-4 rounded-xl bg-gray-800/50 hover:bg-gray-800 transition-colors group">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-blue/20 flex items-center justify-center">
+                            <i class="fas fa-envelope text-cyber-blue"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-xs">Email</p>
+                            <p class="text-white group-hover:text-cyber-blue transition-colors">sandeepvuniversal9657@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <a href="https://linkedin.com/in/sandeepvat" target="_blank" class="flex items-center gap-4 p-4 rounded-xl bg-gray-800/50 hover:bg-gray-800 transition-colors group">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-blue/20 flex items-center justify-center">
+                            <i class="fab fa-linkedin-in text-cyber-blue"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-xs">LinkedIn</p>
+                            <p class="text-white group-hover:text-cyber-blue transition-colors">linkedin.com/in/sandeepvat</p>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/SANDEEP-9657" target="_blank" class="flex items-center gap-4 p-4 rounded-xl bg-gray-800/50 hover:bg-gray-800 transition-colors group">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-green/20 flex items-center justify-center">
+                            <i class="fab fa-github text-cyber-green"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-xs">GitHub</p>
+                            <p class="text-white group-hover:text-cyber-green transition-colors">github.com/SANDEEP-9657</p>
+                        </div>
+                    </a>
+
+                    <div class="flex items-center gap-4 p-4 rounded-xl bg-gray-800/50">
+                        <div class="w-12 h-12 rounded-lg bg-cyber-orange/20 flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-cyber-orange"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-500 text-xs">Location</p>
+                            <p class="text-white">Bengaluru, Karnataka, India</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Message CTA -->
+                <div class="gradient-border p-8 flex flex-col justify-center items-center text-center">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-r from-cyber-blue to-cyber-green flex items-center justify-center mb-6">
+                        <i class="fas fa-paper-plane text-cyber-black text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">Let's Connect!</h3>
+                    <p class="text-gray-400 mb-6">
+                        Open to CloudOps, SRE, and DevOps opportunities
+                    </p>
+                    <a href="mailto:sandeepvuniversal9657@gmail.com" class="px-8 py-3 bg-gradient-to-r from-cyber-blue to-cyber-green text-cyber-black font-semibold rounded-lg hover:opacity-90 transition-all transform hover:scale-105">
+                        Send Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
-    <footer class="text-center py-8 text-gray-500 text-sm">
-        <p>&copy; 2025 Sandeep V. All Rights Reserved.</p>
+    <footer class="py-8 border-t border-gray-800">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm font-mono">
+                    <span class="text-cyber-blue">&lt;</span>
+                    Built with passion
+                    <span class="text-cyber-blue">/&gt;</span>
+                </p>
+                <p class="text-gray-500 text-sm">
+                    © 2027 Sandeep V. All rights reserved.
+                </p>
+                <div class="flex gap-4">
+                    <a href="https://github.com/SANDEEP-9657" target="_blank" class="text-gray-500 hover:text-white transition-colors">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/sandeepvat" target="_blank" class="text-gray-500 hover:text-cyber-blue transition-colors">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:sandeepvuniversal9657@gmail.com" class="text-gray-500 hover:text-cyber-pink transition-colors">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/js/all.min.js" defer></script>
+    <!-- Scripts -->
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const sections = document.querySelectorAll('.fade-in-section');
-            const observerOptions = {
-                root: null,
-                threshold: 0.2,
-                rootMargin: "0px 0px -50px 0px"
-            };
+        // Particles.js Configuration
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#00d4ff' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.3, random: true },
+                size: { value: 2, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#00d4ff',
+                    opacity: 0.1,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 1,
+                    direction: 'none',
+                    random: false,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'grab' },
+                    onclick: { enable: true, mode: 'push' },
+                    resize: true
+                },
+                modes: {
+                    grab: { distance: 140, line_linked: { opacity: 0.5 } },
+                    push: { particles_nb: 4 }
+                }
+            },
+            retina_detect: true
+        });
 
-            const sectionObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-
-            sections.forEach(section => {
-                sectionObserver.observe(section);
+        // Fade-in on scroll
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
             });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-cyber-black/90');
+            } else {
+                nav.classList.remove('bg-cyber-black/90');
+            }
+        });
+
+        // Animate skill bars on scroll
+        const skillBars = document.querySelectorAll('.skill-progress');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.width = entry.target.style.width;
+                }
+            });
+        }, { threshold: 0.5 });
+
+        skillBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            skillObserver.observe(bar);
+            setTimeout(() => { bar.style.width = width; }, 500);
         });
     </script>
 </body>
